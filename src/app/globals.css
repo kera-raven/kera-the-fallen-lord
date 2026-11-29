@@ -1,0 +1,6 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html,body{margin:0;height:100%;background:#0c0b0c;color:#cfcac4;font-family:Georgia,serif;overflow:hidden}
+.rune{font-family:Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:.08em}
+.panel{background:linear-gradient(180deg,rgba(14,12,13,.94),rgba(8,7,8,.97));border:1px solid #3a2b2d;box-shadow:0 0 60px #000}
+button:focus-visible{outline:2px solid #b3282e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
