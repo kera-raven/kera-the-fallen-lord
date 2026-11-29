@@ -21,8 +21,8 @@ function resolve(p: THREE.Vector3) {
     if (d < R) { if (d > 1e-4) { p.x = cx + (dx / d) * R; p.z = cz + (dz / d) * R; } else p.x += R; }
   }
 }
-const steel = <meshStandardMaterial color="#6d7077" metalness={0.9} roughness={0.45} />;
-const dark = <meshStandardMaterial color="#1b1a1c" metalness={0.7} roughness={0.6} />;
+const steel = <meshStandardMaterial color="#9a9ea6" metalness={0.6} roughness={0.5} />;
+const dark = <meshStandardMaterial color="#3a383d" metalness={0.5} roughness={0.6} />;
 const cloth = <meshStandardMaterial color="#6e1419" roughness={0.95} side={THREE.DoubleSide} />;
 
 function Knight({ walk }: { walk: React.MutableRefObject<number> }) {
@@ -84,15 +84,15 @@ function Ash({ count = 600 }) {
   return <points ref={ref}><bufferGeometry><bufferAttribute attach="attributes-position" array={arr} count={count} itemSize={3} /></bufferGeometry><pointsMaterial size={0.07} color="#e0a58f" transparent opacity={0.7} depthWrite={false} /></points>;
 }
 
-const stone = <meshStandardMaterial color="#2a282a" roughness={0.95} />;
+const stone = <meshStandardMaterial color="#4a4650" roughness={0.95} />;
 function Scene({ onNear, low }: { onNear: (id: SectionId | null) => void; low: boolean }) {
   return (
     <>
-      <color attach="background" args={["#0a0809"]} /><fog attach="fog" args={["#120c0e", 8, 55]} />
-      <ambientLight intensity={0.25} color="#8a7f85" />
-      <directionalLight position={[-20, 30, -20]} intensity={0.6} color="#c0505a" castShadow={!low} />
+      <color attach="background" args={["#1c1214"]} /><fog attach="fog" args={["#1c1214", 14, 70]} />
+      <hemisphereLight args={["#8a7f95", "#2a1416", 1.1]} /><ambientLight intensity={0.6} color="#9a8f95" />
+      <directionalLight position={[-20, 30, -20]} intensity={2.2} color="#d8a0a0" castShadow={!low} />
       <mesh position={[-25, 40, -70]}><sphereGeometry args={[7, 24, 16]} /><meshBasicMaterial color="#b3282e" fog={false} /></mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[S * 2, S * 2]} /><meshStandardMaterial color="#1a181a" roughness={1} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[S * 2, S * 2]} /><meshStandardMaterial color="#34303a" roughness={1} /></mesh>
       {colliders.slice(0, 4).map((b, i) => <mesh key={i} position={[b.x, 4, b.z]}>{stone}<boxGeometry args={[b.w, 8, b.d]} /></mesh>)}
       <mesh position={[0, 7, -26]}>{stone}<boxGeometry args={[12, 14, 6]} /></mesh>
       {[-4, 0, 4].map((x) => <mesh key={x} position={[x, 18, -26]}>{stone}<coneGeometry args={[1.6, 8, 4]} /></mesh>)}
@@ -102,10 +102,10 @@ function Scene({ onNear, low }: { onNear: (id: SectionId | null) => void; low: b
         <group key={s.id} position={[s.pos[0], 0, s.pos[1]]}>
           <mesh position={[0, 0.5, 0]}>{stone}<boxGeometry args={[1.6, 1, 1.6]} /></mesh>
           <mesh position={[0, 1.4, 0]}><octahedronGeometry args={[0.3]} /><meshStandardMaterial color="#b3282e" emissive="#b3282e" emissiveIntensity={2} /></mesh>
-          <pointLight position={[0, 1.6, 0]} color="#d03a40" intensity={low ? 6 : 12} distance={9} />
+          <pointLight position={[0, 1.6, 0]} color="#d03a40" intensity={low ? 60 : 120} distance={14} />
         </group>
       ))}
-      <Player onNear={onNear} />{!low && <Ash />}
+      <pointLight position={[0, 6, 12]} intensity={150} distance={30} color="#e0c8c0" /><Player onNear={onNear} />{!low && <Ash />}
     </>
   );
 }
